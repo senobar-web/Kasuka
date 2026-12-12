@@ -1,33 +1,27 @@
-export default function Subnest() {
+import { NestLinks } from "../../../../Data";
+export default function Subnest({ open, onNavigate }) {
   return (
-    <>
-      <ul className="pick_up bg-white py-2 absolute top-4 right-52 w-52 opacity-0 invisible  transation-all ">
-        <li className="hover:bg-[#ffc451] text-black  transation-color">
-          <a href="#" className=" py-3 px-4 block ">
-            لیست کشویی 1
+    <ul
+      aria-hidden={!open}
+      aria-label="زیرمنوی عمیق"
+      className={`absolute right-[calc(100%+8px)] top-0 z-50 w-52 rounded-lg bg-white py-2 shadow-xl ring-1 ring-black/10 transition-all duration-200 ${
+        open
+          ? "visible translate-x-0 opacity-100"
+          : "invisible translate-x-2 opacity-0"
+      }`}
+    >
+      {NestLinks.map((link) => (
+        <li key={link.href}>
+          <a
+            href={link.href}
+            tabIndex={open ? 0 : -1}
+            onClick={onNavigate}
+            className="block whitespace-nowrap px-4 py-3 text-sm text-gray-800 transition-colors hover:bg-brand hover:text-black focus-visible:bg-brand focus-visible:text-black focus-visible:outline-none"
+          >
+            {link.label}
           </a>
         </li>
-        <li className="hover:bg-[#ffc451] text-black  transation-color">
-          <a href="#" className="flex items-center  gap-4 py-3 px-4 ">
-            لیست کشویی 2{" "}
-          </a>
-        </li>
-        <li className="hover:bg-[#ffc451] text-black  transation-color">
-          <a href="#" className=" py-3  px-4 block ">
-            لیست کشویی 3
-          </a>
-        </li>
-        <li className="hover:bg-[#ffc451] text-black  transation-color">
-          <a href="#" className=" py-3  px-4 block ">
-            لیست کشویی 4
-          </a>
-        </li>
-        <li className="hover:bg-[#ffc451] text-black  transation-color">
-          <a href="#" className=" py-3  px-4 block ">
-            لیست کشویی 5
-          </a>
-        </li>
-      </ul>
-    </>
+      ))}
+    </ul>
   );
 }
