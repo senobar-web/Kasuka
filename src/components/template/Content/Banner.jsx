@@ -1,36 +1,38 @@
-import { useState } from "react";
 import Boxheader from "../../module/boxheader/Box";
-import { bannerItem } from "../../../../Data";
+import { BannerItem } from "../../../../Data";
 
 export default function Banner() {
-  const [itembox] = useState(bannerItem);
   return (
     <section
-      className="bg-center bg-no-repeat bg-[url('/images/header-bg.jpg')] bg-black/60 bg-blend-multiply  relative"
+      aria-labelledby="banner-title"
+      className="relative isolate bg-black bg-cover bg-center bg-no-repeat "
+      style={{ backgroundImage: "url('/images/header-bg.jpg')" }}
       id="home"
     >
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/70" />
       <div
-        className=" px-4 mx-auto max-w-screen-xl text-center py-24 lg:py-56 text-white "
+        className="mx-auto max-w-screen-xl px-4 py-20 text-center text-white sm:px-6 sm:py-24 lg:py-32"
         data-aos="fade-up"
       >
-        <h1 className="text-2xl md:text-4xl/[75px]  ">
+        <h1
+          id="banner-title"
+          className="text-2xl font-extrabold leading-[2] sm:text-3xl sm:leading-[2] md:text-4xl md:leading-[1.9]"
+        >
           راه حل های قدرتمند دیجیتال با
+          <span className="mt-1 block text-brand">Kasuka</span>
         </h1>
-        <span className="text-2xl text-[#ffc451] text-center  md:text-4xl ">
-          Kasuka
-        </span>
-        <p className="mt-3 mb-6 text-xl md:text-2xl ">
+        <p className="mx-auto mt-4 max-w-2xl text-base text-white/80 sm:text-lg md:text-xl ">
           ما تیمی از بازاریابان با استعداد دیجیتال هستیم
         </p>
-        <div
-          className="flex items-center flex-wrap gap-x-[29px] gap-y-5 md:gap-6 mt-16 md:mt-2"
+        <ul
+          className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5"
           data-aos="zoom-in"
           data-aos-delay="250"
         >
-          {itembox.map((item) => (
+          {BannerItem.map((item) => (
             <Boxheader {...item} key={item.id} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
