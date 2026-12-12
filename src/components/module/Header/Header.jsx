@@ -4,35 +4,37 @@ import { Link } from "react-router-dom";
 
 export default function Header() {
   return (
-    <>
-      <header className="hidden md:flex bg-[rgba(0,0,0,0.8)] z-50 fixed top-0 left-0 right-0 w-full  items-center  justify-evenly">
-        <div>
-          <Link
-            to="/"
-            className="flex items-start justify-center text-white hover:text-white text-3xl"
-          >
-            <img
-              src="./images/logo.png"
-              alt="logo"
-              className="size-10"
-              loading="lazy"
-            />
-            Kasuka
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 bg-black/80 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6 md:h-20">
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-2xl font-bold text-white"
+        >
+          <img
+            src="/images/logo.png"
+            alt="لوگوی Kasuka"
+            width={40}
+            height={40}
+            className="size-10 object-contain"
+          />
+          <span>Kasuka</span>
+        </Link>
+
+        <div className="hidden md:block">
+          <Navigations />
         </div>
-        <Navigations></Navigations>
-        <div>
-          <a
-            href="javascript:void(0)"
-            className=" text-sm font-Parastoo text-white block border-2 border-[#ffc451] rounded py-1.5 px-5 hover:bg-[#ffc451] hover:text-black"
-          >
-            شروع
-          </a>
+
+        <Link
+          to="/start"
+          className="hidden rounded-md border-2 border-brand px-5 py-1.5 text-sm text-white transition-colors duration-300 hover:bg-brand hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:inline-block"
+        >
+          شروع
+        </Link>
+
+        <div className="md:hidden">
+          <MobileResponsive />
         </div>
-      </header>
-      <div>
-        <MobileResponsive />
       </div>
-    </>
+    </header>
   );
 }
