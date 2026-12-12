@@ -2,18 +2,17 @@ import { MdOutlineKeyboardArrowLeft } from "react-icons/md";
 
 export default function Links(props) {
   return (
-    <>
-      <ul className="py-2.5">
-        <li className="flex items-center w-full  ">
-          <MdOutlineKeyboardArrowLeft className="text-[#ffc451] size-5" />
-          <a
-            href="javascript:void(0)"
-            className="text-sm  w-full hover:text-[#ffc451] transition-colors duration-300"
-          >
-            {props.subject}
-          </a>
-        </li>
-      </ul>
-    </>
+    <li className="flex items-center gap-1  ">
+      <MdOutlineKeyboardArrowLeft
+        ria-hidden="true"
+        className="text-brand size-5 shrink-0 "
+      />
+      <a
+        href="javascript:void(0)"
+        className="block w-full py-1.5 text-sm text-white/70 transition-colors duration-300 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+      >
+        {props.subject}
+      </a>
+    </li>
   );
 }
