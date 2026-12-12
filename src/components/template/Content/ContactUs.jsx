@@ -1,33 +1,20 @@
-import { useState, useEffect } from "react";
 import Title from "../../module/title/title";
 import Contact from "../../module/contact/contact";
 import Form from "../../module/form/Form";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { titleHeader, contactAddress } from "../../../../Data";
+import { ContactAddress } from "../../../../Data";
 
 export default function ContactUs() {
-  const [contacts] = useState(contactAddress);
-
-  useEffect(() => {
-    AOS.init({
-      disable: "phone",
-      duration: 700,
-      easing: "ease-out-cubic",
-    });
-  }, []);
-
   return (
-    <section className="contactUs py-14 " id="contactUs">
-      <div className="container " data-aos="fade-up">
-        {<Title {...titleHeader[1]}></Title>}
-        <div className="flex flex-col md:flex-col lg:flex-row items-start  md:gap-x-5">
-          <div className="w-[100%] md:w-[50%] h-[331px] flex flex-col ">
-            {contacts.map((contact) => (
+    <section className="contactUs py-14 " id="contact" aria-label="تماس با ما">
+      <div className="container mx-auto px-4" data-aos="fade-up">
+        {<Title title="تماس با ما" text="با ما تماس بگیرید"></Title>}
+        <div className="flex flex-col gap-8  lg:flex-row  lg:gap-12">
+          <ul className="flex w-full flex-col gap-6 lg:w-2/5">
+            {ContactAddress.map((contact) => (
               <Contact {...contact} key={contact.id} />
             ))}
-          </div>
-          <div className="w-[100%] md:w-[100%]">
+          </ul>
+          <div className="w-full lg:w-3/5">
             <Form />
           </div>
         </div>
