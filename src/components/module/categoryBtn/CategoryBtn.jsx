@@ -9,7 +9,7 @@ export default function CategoryBtn({ categories, filterWork }) {
           type="button"
           className={
             category === mainCategory
-              ? "inline p-3 rounded-sm bg-[#ffc451] cursor-pointer"
+              ? "inline p-3 rounded-sm bg-brand cursor-pointer"
               : "inline p-3 rounded-sm cursor-pointer "
           }
           key={index}
