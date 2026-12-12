@@ -1,15 +1,15 @@
 export default function Boxheader({ icon, title }) {
   return (
-    <>
-      <div className="flex flex-col justify-center items-center w-[100%] md:w-[216px]   gap-4 border border-[rgba(255,255,255,0.3)] bg-inherit hover:border-[#ffc451] py-7 px-7 ">
-        <span className="text-[#ffc451] text-center"> {icon}</span>
-        <a
-          href="javascript:void(0)"
-          className="text-white hover:text-[#ffc451] text-sm font-Parastoo"
-        >
-          {title}
-        </a>
-      </div>
-    </>
+    <a
+      href="#"
+      className="group flex h-full w-full flex-col items-center justify-center gap-3 rounded-lg border border-white/30  p-6 text-center  transition-all duration-300 hover:-translate-y-1 hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+    >
+      <span aria-hidden="true" className="text-3xl text-brand">
+        {icon}
+      </span>
+      <h3 className="text-base font-semibold leading-7 text-white transition-colors group-hover:text-brand">
+        {title}
+      </h3>
+    </a>
   );
 }
