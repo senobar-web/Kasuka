@@ -9,15 +9,17 @@ import Testimonial from "./Testimonial";
 
 export default function Content() {
   return (
-    <>
+    <div className="flex w-full flex-col overflow-x-clip">
       <Banner />
-      <About />
-      <Client />
-      <Features />
-      <ExampleWork />
-      <Testimonial />
-      <Teams />
-      <ContactUs />
-    </>
+      <div className="flex w-full flex-col gap-12 sm:gap-16 lg:gap-24">
+        <About />
+        <Client />
+        <Features />
+        <ExampleWork />
+        <Testimonial />
+        <Teams />
+        <ContactUs />
+      </div>
+    </div>
   );
 }
