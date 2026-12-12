@@ -27,10 +27,10 @@ export default function ScrollTop() {
     <>
       {isVisible && (
         <button
-          className="px-2.5 py-2.5 bg-[#ffd584] fixed bottom-6 right-4 z-50 rounded-md flex justify-center items-center group hover:bg-[#151515] "
+          className=" cursor-pointer px-2.5 py-2.5 bg-brand fixed bottom-6 right-4 z-50 rounded-md flex justify-center items-center group hover:bg-[#151515] "
           onClick={() => scrollToTop()}
         >
-          <FaArrowUp className="group-hover:text-[#ffd584] size-4" />
+          <FaArrowUp className="group-hover:text-brand size-4" />
         </button>
       )}
     </>
