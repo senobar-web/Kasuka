@@ -1,101 +1,142 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+const inputCls = (hasError) =>
+  `h-13 w-full rounded-md border bg-white px-3 py-2 text-sm outline-none transition placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand-light ${
+    hasError ? "border-red-500" : "border-neutral-300"
+  }`;
 export default function Form() {
-  const [sumbit, setSubmit] = useState(false);
-  const [firstName, setFirstName] = useState("");
-  const [title, setTitle] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [allValid, setAllValid] = useState(false);
+  const [form, setForm] = useState({
+    firstName: "",
+    email: "",
+    title: "",
+    message: "",
+  });
+  const [touched, setTouched] = useState(false);
+  const [sent, setSent] = useState(false);
+  const timer = useRef(null);
 
-  const requestHandler = (e) => {
-    e.preventDefault();
-    setSubmit(true);
-    if (
-      firstName.length !== 0 &&
-      email.length !== 0 &&
-      title.length !== 0 &&
-      message.length !== 0
-    ) {
-      setAllValid(true);
-      setTimeout(() => {
-        setAllValid(false);
-      }, 3000);
-    }
+  const set = (key) => (e) => setForm((p) => ({ ...p, [key]: e.target.value }));
+  const errors = {
+    firstName: form.firstName.trim() === "",
+    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()),
+    title: form.title.trim() === "",
+    message: form.message.trim() === "",
   };
-  
+  const isValid =
+    !errors.firstName && !errors.email && !errors.title && !errors.message;
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!isValid) return;
+    setSent(true);
+    setForm({ firstName: "", email: "", title: "", message: "" });
+    setTouched(false);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setSent(false), 4000);
+  };
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   return (
-    <>
-      <form
-        autoComplete="off"
-        className=" w-full font-Parastoo tex-sm "
-        onSubmit={(e) => requestHandler(e)}
-      >
-        {sumbit && allValid && (
-          <div className="bg-green-600 text-white p-3 mb-2 rounded-lg">
-            .ثبت اطلاعات با موفقیت انجام شد
-          </div>
-        )}
-        <div className="flex flex-col md:flex-row   gap-5  ">
+    <form
+      noValidate
+      autoComplete="off"
+      className=" w-full font-parastoo tex-sm "
+      onSubmit={onSubmit}
+    >
+      {sent && (
+        <p
+          role="status"
+          className="bg-green-600 text-white p-3 mb-3 rounded-lg"
+        >
+          .ثبت اطلاعات با موفقیت انجام شد
+        </p>
+      )}
+      <div className="flex flex-col md:flex-row   gap-3  ">
+        <div className="w-full">
+          <label htmlFor="name" className="sr-only">
+            نام
+          </label>
           <input
+            id="name"
             type="text"
             placeholder="نام"
-            className="focus:outline-[#ffc451]  w-full  bg-white  h-[52px]  rounded  border border-gray-300 pb-2 px-3 "
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
+            aria-invalid={touched && errors.firstName}
+            className={inputCls(touched && errors.firstName)}
+            value={form.firstName}
+            onChange={set("firstName")}
           />
+          {touched && errors.firstName && (
+            <span className="mt-1 block text-red-600">
+              لطفا نام خود را وارد کنید.
+            </span>
+          )}
+        </div>
+        <div className="w-full">
+          <label htmlFor="email" className="sr-only">
+            ایمیل
+          </label>
           <input
+            id="email"
             type="email"
             placeholder="ایمیل"
-            className="focus:outline-[#ffc451] w-full  bg-white  h-[52px]  rounded  border border-gray-300 pb-2 px-3 "
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            className={`${inputCls(touched && errors.email)} text-left placeholder:text-right`}
+            value={form.email}
+            aria-invalid={touched && errors.email}
+            onChange={set("email")}
           />
+          {touched && errors.email && (
+            <span className="mt-1 block text-red-600">
+              لطفا ایمیل معتبر وارد کنید.
+            </span>
+          )}
         </div>
-        {sumbit && firstName.length === 0 && (
-          <span className="text-red-600 text-base ml-1">
-            لطفا نام خود را پر کنید.
-          </span>
-        )}
-
-        {sumbit && email.length === 0 && (
-          <span className="text-red-600 text-base">
-            لطفا آدرس ایمیل مورد نظر را پر کنید.
-          </span>
-        )}
+      </div>
+      <div className="mt-3">
+        <label htmlFor="title" className="sr-only">
+          عنوان
+        </label>
         <input
+          id="title"
           type="text"
           placeholder="عنوان"
-          className="w-full focus:outline-[#ffc451] bg-white border border-gray-300 h-[52px]  py-1.5 px-3 rounded-md mt-3 focus:border-[#ffc451]"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          value={form.title}
+          aria-invalid={touched && errors.title}
+          onChange={set("title")}
+          className={inputCls(touched && errors.title)}
         />
-        {sumbit && title.length === 0 && (
-          <span className="text-red-600 text-base">
-            لطفا فیلد عنوان مورد نظر را پر کنید.
+        {touched && errors.subject && (
+          <span className="mt-1 block text-red-600">
+            لطفا عنوان را وارد کنید.
           </span>
         )}
+      </div>
+      <div className="mt-3">
+        <label htmlFor="message" className="sr-only">
+          پیام
+        </label>
         <textarea
           name="message"
           id="message"
-          className="border border-gray-300  focus:outline-[#ffc451] h-[127px] w-full py-1.5 px-3 rounded-md mt-3 focus:border-[#ffc451]"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          className={`${inputCls(touched && errors.message)} min-h-[127px] resize-y`}
+          value={form.message}
+          onChange={set("message")}
           placeholder="پیام"
+          aria-invalid={touched && errors.message}
         ></textarea>
-        {sumbit && message.length === 0 && (
-          <span className="text-red-600 text-base">
-            لطفا فیلد پیام مورد نظر را پر کنید.
+        {touched && errors.message && (
+          <span className="mt-1 block text-red-600">
+            لطفا پیام را وارد کنید.
           </span>
         )}
-        <div className="flex justify-center">
-          <button
-            type="submit"
-            className="py-2.5 px-6 bg-[#ffc451] rounded-md text-base mt-3 font-Parastoo  "
-          >
-            ارسال پیام
-          </button>
-        </div>
-      </form>
-    </>
+      </div>
+      <div className="flex justify-center">
+        <button
+          type="submit"
+          className="cursor-pointer bg-brand  mt-4 rounded-md  px-8 py-2.5 text-base transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand active:scale-[0.98]"
+        >
+          ارسال پیام
+        </button>
+      </div>
+    </form>
   );
 }
