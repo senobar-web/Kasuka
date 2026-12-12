@@ -1,112 +1,83 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { IoMdClose } from "react-icons/io";
+import { NavMobile } from "../../../../Data";
 
 export default function MobileResponsive() {
   const [isOpen, setIsOpen] = useState(false);
-  const showNav = () => {
-    setIsOpen(!isOpen);
-  };
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
   return (
     <>
-      <div className=" md:hidden bg-[rgb(0,0,0,0.8)] px-4 z-50 fixed top-0 left-0 right-0 flex items-center w-full justify-around ">
-        <nav className="nav-icon flex md:hidden text-white">
-          <button className="cursor-pointer w-6 h-6 " onClick={showNav}>
-            <RxHamburgerMenu className="w-6 h-6 text-white " />
-          </button>
-          {isOpen && (
-            <>
-              <div className="overlay" onClick={() => setIsOpen(!isOpen)}></div>
-              <div
-                className={`nav fixed bottom-0 top-0 right-0 pt-3 px-4 bg-white w-64 min-h-screen z-50 overflow-auto transition-all`}
-              >
-                <div className="nav-close mb-2 absolute left-2 top-2 cursor-pointer">
-                  <button
-                    className="w-5 h-5 cursor-pointer"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <IoMdClose className="w-5 h-5 text-red-500" />
-                  </button>
-                </div>
-                <div className="text-black  mt-5  ">
-                  <a
-                    href="#home"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3  "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    خانه
-                  </a>
-                  <a
-                    href="#about"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    درباره ما
-                  </a>
-                  <a
-                    href="javascript:void(0)"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    خدمات
-                  </a>
-                  <a
-                    href="#examplework"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    نمونه کار ها
-                  </a>
-                  <a
-                    href="#team"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    تیم
-                  </a>
-                  <a
-                    href="javascript:void(0)"
-                    className="hover:bg-[#ffc451]  pr-2.5  block   py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    لیست کشویی
-                  </a>
-                  <a
-                    href="#contactUs"
-                    className="hover:bg-[#ffc451]  pr-2.5  block  py-3 "
-                    onClick={() => setIsOpen(!isOpen)}
-                  >
-                    تماس با ما
-                  </a>
-                </div>
+      <button
+        type="button"
+        aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu"
+        onClick={() => setIsOpen((v) => !v)}
+        className="inline-flex size-11 items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-brand"
+      >
+        <RxHamburgerMenu aria-hidden="true" className="size-6" />
+      </button>
+      {mounted &&
+        createPortal(
+          <>
+            <div
+              aria-hidden={!isOpen}
+              onClick={() => setIsOpen(false)}
+              className={`fixed inset-0 z-40 bg-black/60 transition-opacity duration-300 md:hidden ${
+                isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            />
+            <div
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="منوی موبایل"
+              className={`fixed bottom-0 right-0 top-0 z-50 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 md:hidden ${
+                isOpen ? "translate-x-0" : "translate-x-full"
+              }`}
+            >
+              <div className="flex items-center justify-between border-b p-4">
+                <span className="text-lg font-bold text-gray-900">Kasuka</span>
+                <button
+                  type="button"
+                  aria-label="بستن منو"
+                  onClick={() => setIsOpen(false)}
+                  className="inline-flex size-10 items-center justify-center rounded-md text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                  <IoMdClose aria-hidden="true" className="size-5" />
+                </button>
               </div>
-            </>
-          )}
-        </nav>
-        <div>
-          <a
-            href="#"
-            className="flex items-start justify-center text-white hover:text-white text-3xl"
-          >
-            <img
-              src="./images/logo.png"
-              alt="logo"
-              className="size-10"
-              loading="lazy"
-            />{" "}
-            Kasuka
-          </a>
-        </div>
-        <div>
-          <a
-            href="javascript:void(0)"
-            className=" text-sm font-Parastoo text-white block border-2 border-[#ffc451] rounded py-1.5 px-5 hover:bg-[#ffc451] hover:text-black"
-          >
-            {" "}
-            شروع
-          </a>
-        </div>
-      </div>
+              <nav
+                aria-label="ناوبری موبایل"
+                className="flex-1 overflow-y-auto p-2"
+              >
+                {NavMobile.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="block rounded-md px-3 py-3 text-gray-900 transition-colors hover:bg-brand hover:text-black focus-visible:outline-2 focus-visible:outline-brand"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </>,
+          document.body,
+        )}
     </>
   );
 }
