@@ -8,53 +8,67 @@ import { FaInstagram, FaSkype } from "react-icons/fa6";
 import { FaFacebook, FaLinkedin, FaTwitter } from "react-icons/fa";
 import { CiLocationOn, CiMail } from "react-icons/ci";
 
-const exWork = [
-  {
-    id: 2,
-    img: "/images/portfolio-2.jpg",
-    name: "اینترنت 3",
-    category: "اینترنت",
-  },
-  {
+const ExWork = [
+   
+   {
     id: 1,
     img: "/images/portfolio-3.jpg",
     name: "برنامه 2",
     category: "برنامه",
   },
-  {
+   {
+    id: 2,
+    img: "/images/portfolio-5.jpg",
+    name: "اینترنت 2",
+    category: "اینترنت",
+  },
+   {
     id: 3,
+    img: "/images/portfolio-9.jpg",
+    name: "اینترنت 3",
+    category: "اینترنت",
+  },
+  {
+    id: 4,
+    img: "/images/portfolio-2.jpg",
+    name: "اینترنت 3",
+    category: "اینترنت",
+  },
+  { id: 5, img: "/images/portfolio-4.jpg", name: "محصول 2", category: "محصول" },
+  { id: 6, img: "/images/portfolio-7.jpg", name: "محصول 1", category: "محصول" },
+  { id: 7, img: "/images/portfolio-8.jpg", name: "محصول 3", category: "محصول" },
+ {
+    id: 8,
     img: "/images/portfolio-1.jpg",
     name: "برنامه 1",
     category: "برنامه",
   },
   {
-    id: 4,
-    img: "/images/portfolio-5.jpg",
-    name: "اینترنت 2",
-    category: "اینترنت",
-  },
-  { id: 5, img: "/images/portfolio-4.jpg", name: "محصول 2", category: "محصول" },
-  {
-    id: 6,
+    id: 9,
     img: "/images/portfolio-6.jpg",
     name: "برنامه 3",
     category: "برنامه",
   },
-  { id: 7, img: "/images/portfolio-7.jpg", name: "محصول 1", category: "محصول" },
+ 
+];
+const SLIDES = [
   {
-    id: 8,
-    img: "/images/portfolio-9.jpg",
-    name: "اینترنت 3",
-    category: "اینترنت",
+    id: 1,
+    src: "/images/portfolio-2.jpg",
+    alt: "نمونه کار طراحی وب‌سایت - تصویر اول",
   },
-  { id: 9, img: "/images/portfolio-8.jpg", name: "محصول 3", category: "محصول" },
+  {
+    id: 2,
+    src: "/images/portfolio-3.jpg",
+    alt: "نمونه کار طراحی وب‌سایت - تصویر دوم",
+  },
+  {
+    id: 3,
+    src: "/images/portfolio-7.jpg",
+    alt: "نمونه کار طراحی وب‌سایت - تصویر سوم",
+  },
 ];
-const titleHeader = [
-  { title: "تیم", text: "تیم ما را بررسی کنید" },
-  { title: "تماس با ما", text: " با ما تماس بگیرید" },
-  { title: "نمونه کارها", text: " نمونه کارهای ما را بررسی کنید" },
-];
-const clientImg = [
+const ClientImg = [
   { id: 1, img: "/images/client-1.png" },
   { id: 3, img: "/images/client-3.png" },
   { id: 4, img: "/images/client-4.png" },
@@ -105,7 +119,7 @@ const TestimonialImg = [
       " پیامدهای خالص شکر خالص تا زمانی که ورودی پرتقال را دریافت کند ، خوب درمان می شوند. متهمان چه هستند ، فقط به نوعی بودجه نیاز دارد. میسن همیشه می خندد.  ",
   },
 ];
-const bannerItem = [
+const BannerItem = [
   { id: 1, title: "متن نمایشی", icon: <RiStoreLine className="size-8" /> },
   {
     id: 2,
@@ -133,45 +147,45 @@ const FeatureItem = [
     id: 1,
     header: "تبلیغ سختی است",
     descript: "نتایج یا در نتیجه هر یک از این اهداف اشتغال حاصل می شوند",
-    iconFea: <BiReceipt className="size-12" />,
+    iconFea: <BiReceipt aria-hidden="true" className="size-10 md:size-12" />,
   },
   {
     id: 2,
     header: "کدام یک از اینهاست",
     descript:
       "کسانی که هوس سیاهان می کنند نمی بینند ، آنها مقصر هستند که خدمات خود را رها کرده اند",
-    iconFea: <TbCube className="size-12" />,
+    iconFea: <TbCube aria-hidden="true" className="size-10 md:size-12" />,
   },
   {
     id: 3,
     header: "یا کور شده است",
     descript:
       "یا می پذیرد یا زمانی که هیچ کس از همه اجتناب نمی کند. همه دردهایی که آنها را بیشتر می کند",
-    iconFea: <BiImages className="size-12" />,
+    iconFea: <BiImages aria-hidden="true" className="size-10 md:size-12" />,
   },
   {
     id: 4,
     header: "حقیقت مبارک",
     descript:
       "آنها بدون تحمل حقیقت در زمان ستایش زندگی از هیچ چیزی پیروی نمی کنند",
-    iconFea: <IoShieldOutline className="size-12" />,
+    iconFea: <IoShieldOutline aria-hidden="true" className="size-10 md:size-12" />,
   },
 ];
-const footerLinks = [
+const FooterLinks = [
   { id: 1, subject: "خانه" },
   { id: 2, subject: "  درباره ما " },
   { id: 3, subject: "خدمات" },
   { id: 4, subject: " شرایط استفاده از خدمات  " },
   { id: 5, subject: "سیاست حفظ حریم خصوصی" },
 ];
-const servicesFooter = [
+const ServicesFooter = [
   { id: 1, subject: " طراحی وب سایت  " },
   { id: 2, subject: "  توسعه وب " },
   { id: 3, subject: " بازار یابی" },
   { id: 4, subject: " طراحی گرافیک " },
   { id: 5, subject: " مدیریت تولید " },
 ];
-const socialFooter = [
+const SocialFooter = [
   {
     id: 1,
     href: "#",
@@ -198,7 +212,7 @@ const socialFooter = [
     logo: <FaSkype className="size-5 text-white group-hover:text-black " />,
   },
 ];
-const textAbout = [
+const TextAbout = [
   {
     id: 1,
     subTitle:
@@ -241,7 +255,7 @@ const TeamsItem = [
     lastName: "حسابدار",
   },
 ];
-const contactAddress = [
+const ContactAddress = [
   {
     id: 1,
     img: "",
@@ -264,7 +278,7 @@ const contactAddress = [
     conIcon: <FiSmartphone className="size-5 " />,
   },
 ];
-const socialIcon = [
+const SocialIcon = [
   {
     id: 1,
     href: "#",
@@ -292,18 +306,43 @@ const socialIcon = [
     logo: <FaTwitter className="size-5 text-gray-600 group-hover:text-black" />,
   },
 ];
+const NavLinks = [
+  { href: "#home", label: "خانه" },
+  { href: "#about", label: "درباره ما" },
+  { href: "#services", label: "خدمات" },
+  { href: "#examplework", label: "نمونه کارها" },
+  { href: "#team", label: "تیم" },
+];
+const NavMobile= [
+    { href: "#home", label: "خانه" },
+    { href: "#about", label: "درباره ما" },
+    { href: "#services", label: "خدمات" },
+    { href: "#examplework", label: "نمونه کارها" },
+    { href: "#team", label: "تیم" },
+    { href: "#contact", label: "تماس با ما" },
+  ];
+  const NestLinks = [
+  { href: "#deep-1", label: "زیرمنوی عمیق ۱" },
+  { href: "#deep-2", label: "زیرمنوی عمیق ۲" },
+  { href: "#deep-3", label: "زیرمنوی عمیق ۳" },
+  { href: "#deep-4", label: "زیرمنوی عمیق ۴" },
+  { href: "#deep-5", label: "زیرمنوی عمیق ۵" },
+];
 export {
-  exWork,
-  titleHeader,
-  clientImg,
+  NestLinks,
+  SLIDES,
+  NavMobile,
+  NavLinks,
+  ExWork,
+  ClientImg,
   TestimonialImg,
-  bannerItem,
+  BannerItem,
   FeatureItem,
-  footerLinks,
-  servicesFooter,
-  socialFooter,
-  textAbout,
+  FooterLinks,
+  ServicesFooter,
+  SocialFooter,
+  TextAbout,
   TeamsItem,
-  contactAddress,
-  socialIcon,
+  ContactAddress,
+  SocialIcon,
 };
