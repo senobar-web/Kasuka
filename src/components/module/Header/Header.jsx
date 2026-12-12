@@ -23,14 +23,12 @@ export default function Header() {
         <div className="hidden md:block">
           <Navigations />
         </div>
-
         <Link
           to="/start"
           className="hidden rounded-md border-2 border-brand px-5 py-1.5 text-sm text-white transition-colors duration-300 hover:bg-brand hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:inline-block"
         >
           شروع
         </Link>
-
         <div className="md:hidden">
           <MobileResponsive />
         </div>
